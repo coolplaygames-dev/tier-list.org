@@ -1,0 +1,73 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tier-list-org",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "account_id": "e9678a567f24c2f41ae40df77744e97e",
+  "observability": { "enabled": true },
+  "keep_names": false,
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tier-list-org-d1",
+      "database_id": "ea646e39-6bde-43ff-83f9-c744488d9c08",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "tier-list-org-images"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TIER_ROOMS",
+        "class_name": "TierRoomDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1_tier_room_do",
+      "new_sqlite_classes": ["TierRoomDO"]
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["noreply@tier-list.org", "contact@tier-list.org"]
+    }
+  ],
+  "triggers": {
+    // 23:00 UTC = 07:00 Asia/Shanghai. Daily digest + housekeeping.
+    "crons": ["0 23 * * *"]
+  },
+  "routes": [
+    { "pattern": "tier-list.org", "custom_domain": true },
+    { "pattern": "www.tier-list.org", "custom_domain": true }
+  ],
+  "vars": {
+    "APP_URL": "https://tier-list.org",
+    "SITE_ORIGIN": "https://tier-list.org",
+    "APP_NAME": "Tier List",
+    "SUPPORT_EMAIL": "contact@tier-list.org",
+    "MAIL_FROM": "noreply@tier-list.org",
+    "ADMIN_EMAILS": "charlie0simmon@gmail.com",
+    "EMAIL_PROVIDER": "cloudflare",
+    "AUTO_APPROVE": "true",
+    "GROWTH_INGEST_PAUSED": "true",
+    "GA_MEASUREMENT_ID": "G-XDXHRNSGK6",
+    "PLAUSIBLE_ORIGIN": "https://plausible.liangchenmei.com",
+    "ADSENSE_CLIENT": ""
+  }
+}

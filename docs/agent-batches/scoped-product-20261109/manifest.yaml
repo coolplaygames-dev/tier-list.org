@@ -1,0 +1,40 @@
+version: 1
+project: CharlieLZ/tier-list-org
+owner: tier-integrate-resume-20261109
+status: DONE
+completion_boundary: candidate source and deferred ownership handoff; final release requires runtime receipt
+branch: integrate/quality-safe-20261109
+worktree: .worktrees/integrate-quality-safe-20261109
+base_sha: a81705c87bd57e438e45ac83e1129e0cabeece01
+pr: https://github.com/CharlieLZ/tier-list-org/pull/9
+source_commits:
+  - f8ca41a375d980637866620bf2599fb208873c0a
+  - d116daaab993ff114fb9315086b890cd69513afc
+  - d7b4ccd0fa43557b38559ac65facb26c399d8d3e
+  - aad03c7258d32ba98f0eaf5a5edfbbc0f0365623
+  - e35ba8668dcbd68eef43000e5d900e60cf572306
+  - c1e9ca3b3631b5f5993ebb6b0d01d85ed681c9ed
+payment_runtime_baseline: a81705c87bd57e438e45ac83e1129e0cabeece01
+deferred_payment_pr: https://github.com/CharlieLZ/tier-list-org/pull/10
+deferred_payment_sha: 7737bade050a13f2223367cd1532a481a351deea
+tests:
+  scoped_unit_at_c1e9ca3: 231 passed, 0 failed, 0 skipped, exit 0
+  final_candidate: see canonical artifacts/release-safe-20261109; never infer PASS from this plan
+  required_commands:
+    - npm run lint
+    - npm run typecheck
+    - npm test
+    - python3 -m unittest discover -s tests -p 'test_*.py'
+    - npm run build
+    - node scripts/local-quality.mjs
+    - npm run smoke:browser
+    - npm run check:release
+release:
+  required_chain: candidate = gate = merged main = deployed version tag = health commit
+  migration: only pending additive 0032; no historical seed replay or destructive database changes
+  rollback: capture current Worker version immediately before deployment
+closed_handoff:
+  - Source owners completed; received existing reviewed commits individually from fresh main.
+  - All six payment runtime paths match production baseline; original payment acceptance remains in Draft PR10.
+  - Final integrator owns gates, merge, deploy, production proof and artifact archive.
+  - Clean merged source/integration branches may be removed after proof; blocked payment candidate remains.

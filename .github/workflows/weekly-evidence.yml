@@ -1,0 +1,41 @@
+name: Weekly search evidence
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python3 -m pip install -r scripts/growth/requirements.txt
+      - name: Read-only GSC credential
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          raw = os.environ.get('GSC_SERVICE_ACCOUNT_JSON', '')
+          if not raw:
+              raise SystemExit('BLOCKED: GSC_SERVICE_ACCOUNT_JSON is not configured')
+          account = json.loads(raw)
+          if account.get('type') != 'service_account':
+              raise SystemExit('BLOCKED: expected a GSC read-only service account')
+          target = Path(os.environ['RUNNER_TEMP']) / 'tier-list-gsc.json'
+          target.write_text(raw)
+          target.chmod(0o600)
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write(f'GSC_SERVICE_ACCOUNT_FILE={target}\n')
+          PY
+      - name: Actual finalized date, URL and query evidence
+        run: python3 scripts/growth/quality_evidence.py --providers gsc --output-dir artifacts/weekly-search
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: weekly-search-evidence
+          path: artifacts/weekly-search/
+          retention-days: 28

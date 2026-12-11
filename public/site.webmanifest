@@ -1,0 +1,21 @@
+{
+  "name": "Tier List",
+  "short_name": "Tier List",
+  "description": "A free tier list maker with community rankings for games, anime, movies and more.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "orientation": "any",
+  "display": "standalone",
+  "background_color": "#0a0b0f",
+  "theme_color": "#0a0b0f",
+  "categories": ["games", "entertainment", "utilities"],
+  "shortcuts": [
+    { "name": "Tier list maker", "url": "/tier-list-maker" },
+    { "name": "Templates", "url": "/templates" }
+  ],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

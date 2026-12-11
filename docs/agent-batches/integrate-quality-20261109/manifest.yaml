@@ -1,0 +1,52 @@
+version: 1
+project: CharlieLZ/tier-list-org
+owner: tier-integrate-20261109
+status: DONE
+completion_boundary: source handoff closed by scoped release; not a deployment assertion
+superseded_by: integrate/quality-safe-20261109
+deferred_payment_pr: https://github.com/CharlieLZ/tier-list-org/pull/10
+authorization: main integration, deployment and safe merged branch cleanup explicitly authorized
+base_sha: a81705c87bd57e438e45ac83e1129e0cabeece01
+branch: integrate/quality-release-20261109
+worktree: .worktrees/integrate-quality-20261109
+pr: https://github.com/CharlieLZ/tier-list-org/pull/9
+received_commits:
+  - f8ca41a375d980637866620bf2599fb208873c0a
+  - d116daaab993ff114fb9315086b890cd69513afc
+reception: reviewed commits individually cherry-picked with --ff; published identities preserved
+candidate_receipt: artifacts/integration-20261109/frozen-gate.json in canonical checkout
+ledger: artifacts/integration-20261109/HANDOFF_LEDGER.json in canonical checkout
+tests:
+  historical_ci: https://github.com/CharlieLZ/tier-list-org/actions/runs/42563300097
+  fresh_gate: See frozen-gate.json; do not infer PASS from planned commands
+  commands:
+    - npm run lint
+    - npm run typecheck
+    - npm test
+    - python3 -m unittest discover -s tests -p 'test_*.py'
+    - npm run build
+    - node scripts/content-qa.mjs --base a81705c87bd57e438e45ac83e1129e0cabeece01
+    - npm run test:e2e
+    - npm run smoke:browser
+    - npm run audit:seo
+    - npm run check:release
+transferred_external_items:
+  - id: R01
+    status: BLOCKED
+    detail: No site-specific Yito/Stripe Sandbox configuration. Never substitute production cards or renderer fixtures.
+  - id: R02
+    status: BLOCKED
+    detail: Real human content review and current game-strength evidence remain unavailable; unverified strength stays unranked.
+  - id: R04
+    status: BLOCKED
+    detail: URL-level CrUX sample gaps and post-release observation cannot be fabricated.
+cleanup:
+  merged_remote_removed: feat/board-answer-block-20261108
+  removed_tip: a81705c87bd57e438e45ac83e1129e0cabeece01
+  source_worktree: preserve until exact commits are in main, all handoffs closed and ignored assets safely retained
+  integration_worktree: preserve while not merged; never force-remove
+closed_handoff:
+  - Original source commits received without rewriting their identities.
+  - Payment runtime and settlement tests transferred to Draft PR10; no Sandbox PASS claimed.
+  - Human content and field-data gaps retained in reports; unsupported strength remains unranked.
+  - Exact SHA gate and additive migration/rollback duties transferred to scoped-product-20261109.

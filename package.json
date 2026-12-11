@@ -1,0 +1,37 @@
+{
+  "name": "tier-list-org",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tier List — a free tier list maker with community rankings for games, anime, movies and more.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint src public scripts tests",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:e2e": "node scripts/core-e2e.mjs",
+    "build": "wrangler deploy --dry-run --outdir artifacts/build",
+    "db:migrate:local": "wrangler d1 migrations apply tier-list-org-d1 --local",
+    "db:migrate:remote": "wrangler d1 migrations apply tier-list-org-d1 --remote",
+    "seed:build": "node scripts/build-seed.mjs",
+    "curation:sql": "node scripts/build-curation-sql.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
+    "audit:seo": "node scripts/seo-audit.mjs",
+    "smoke:browser": "node scripts/browser-smoke.mjs",
+    "check:release": "sh scripts/check-release.sh",
+    "trends:dry": "node scripts/trends-ingest.mjs --dry-run",
+    "assets": "python3 scripts/make-assets.py",
+    "trends": "node scripts/trends-ingest.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "eslint": "10.14.0",
+    "typescript": "7.0.2",
+    "wrangler": "4.158.0"
+  }
+}

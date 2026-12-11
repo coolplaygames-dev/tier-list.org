@@ -1,0 +1,55 @@
+name: Product quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: '1'
+      WRANGLER_SEND_METRICS: 'false'
+      PLAYWRIGHT_SKIP_BROWSER_GC: '1'
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Record the exact candidate before testing
+        run: node scripts/ci-source-proof.mjs
+      - run: npm ci
+      - run: python3 -m pip install -r scripts/growth/requirements.txt
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Content change gate
+        env:
+          CONTENT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git cat-file -e "${CONTENT_BASE}^{commit}" 2>/dev/null; then CONTENT_BASE=origin/main; fi
+          node scripts/content-qa.mjs --base "$CONTENT_BASE" --out artifacts/ci/content
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Real local D1 and R2, three browsers, desktop and mobile
+        run: node scripts/local-quality.mjs
+      - name: Verify the candidate is unchanged after testing
+        run: node scripts/ci-source-proof.mjs --complete
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: quality-evidence
+          path: artifacts/ci/
+          retention-days: 14

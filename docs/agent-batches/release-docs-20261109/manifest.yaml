@@ -1,0 +1,18 @@
+version: 1
+project: CharlieLZ/tier-list-org
+owner: tier-integrate-resume-20261109
+status: DONE
+completion_boundary: documentation source handoff; deployment asserted only by final runtime receipt
+branch: integrate/release-docs-20261109
+worktree: .worktrees/integrate-release-docs-20261109
+base_sha: ece8400c9474df010e62129d73b725a831f12599
+scope: final seven reports and USD9.00 equals 900 cents documentation correction
+runtime_changes: none
+evidence: canonical artifacts/release-safe-20261109/frozen-release.json
+required_gate: exact-candidate CI, clean tree, runtime diff empty, tagged deployment and health identity
+deferred_payment_pr: https://github.com/CharlieLZ/tier-list-org/pull/10
+deferred_payment_amount: USD9.00 = 900 cents, one-time pro-export; never USD900
+closed_handoff:
+  - Initial product release and real production UI evidence retained; original 20-task acceptance remains incomplete.
+  - Historical reports remain in Git history and archived artifacts.
+  - Integrator owns exact SHA final gates, deployment identity, archive and safe cleanup.

@@ -1,0 +1,2416 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-09T03:55:46Z",
+  "baseCommit": "a81705c87bd57e438e45ac83e1129e0cabeece01",
+  "reviewer": {
+    "kind": "agent",
+    "name": "content_evidence",
+    "humanReview": "PENDING",
+    "humanApproval": false
+  },
+  "scope": "Four priority themes; source matching is separate from current-game validation and independent human editorial approval.",
+  "sources": {
+    "pokebonk_wiki": {
+      "url": "https://pokebonkguide.wiki/pokemon-list/",
+      "type": "secondary",
+      "access": "web tool rendered text; direct Python urllib GET returned 403",
+      "checkedAt": "2026-11-09",
+      "scope": "79 Kanto League entries, v0.8.13 snapshot originally inspected 2026-10-22",
+      "limits": "Not a current-build or strength test. Source has both old Season 2 and newer Season 3 copy."
+    },
+    "pokebonk_news": {
+      "url": "https://api.pokebonk.com/news",
+      "type": "primary",
+      "access": "web tool JSON",
+      "checkedAt": "2026-11-09",
+      "scope": "Post 21, 2026-11-04: 59 Johto members added and total League membership 138",
+      "limits": "Does not provide controlled comparative win rates or validate every historical Kanto passive."
+    },
+    "pokebonk_game": {
+      "url": "https://pokebonk.com/?lang=en",
+      "type": "primary",
+      "access": "curl GET 200",
+      "checkedAt": "2026-11-09",
+      "scope": "Public entry build mw88813m observed; public client assets read as text only",
+      "limits": "No login, gameplay, purchases, reward claims or current-game character selection tested."
+    },
+    "bfdi_book": {
+      "url": "https://shop.jacknjellify.com/products/bfdi-character-guide",
+      "type": "primary",
+      "access": "web tool rendered page",
+      "checkedAt": "2026-11-09",
+      "scope": "Official 2019 book advertises 64 characters; proves 26 is not a complete cast",
+      "limits": "Book contents were not purchased or read; listing does not endorse our tiers."
+    },
+    "bfdi_first": {
+      "url": "https://www.youtube.com/watch?v=YQa2-DY7Y_Q",
+      "type": "primary",
+      "access": "web search official episode title and description",
+      "checkedAt": "2026-11-09",
+      "scope": "Official BFDI 1a, original competition opens with 20 characters",
+      "limits": "No full episode watch or transcript validation in this pass."
+    },
+    "bfdi_finale": {
+      "url": "https://www.youtube.com/watch?v=ye_HKD_C5o0",
+      "type": "primary",
+      "access": "web search official episode title and description",
+      "checkedAt": "2026-11-09",
+      "scope": "Official original-series finale; description explicitly corrects Bubble and Leafy's placement",
+      "limits": "No full episode watch; preference tiers are not official placements."
+    },
+    "bfdi_bfb": {
+      "url": "https://www.youtube.com/watch?v=m_7nnajnaI8",
+      "type": "primary",
+      "access": "web search official episode title and description",
+      "checkedAt": "2026-11-09",
+      "scope": "BFB 1 identifies the distinct BFB series",
+      "limits": "No full episode watch or full-cast proof from description alone."
+    },
+    "bfdi_wiki": {
+      "url": "https://battlefordreamisland.fandom.com/wiki/BFB",
+      "type": "secondary",
+      "access": "search-indexed contestant list and linked character summaries",
+      "checkedAt": "2026-11-09",
+      "scope": "All 26 selected names appear in the BFB contestant index; character and season notes cross-referenced with individual entries",
+      "limits": "Direct Fandom page fetch failed 402 / robots restrictions; index reports about four months old. This is not a fresh primary episode audit."
+    },
+    "aba_guide": {
+      "url": "https://www.pocketgamer.com/roblox/anime-battle-arena-tier-list/",
+      "type": "secondary",
+      "access": "GET 200 + web rendered source",
+      "checkedAt": "2026-11-09",
+      "sourceUpdatedAt": "2026-11-03",
+      "scope": "37 selected local names occur in a larger article; guide explicitly scopes ranking to 1v1",
+      "limits": "Normalized contains check is weaker than structured roster validation. No claim of full roster, licensing or current patch strength."
+    },
+    "aba_game": {
+      "url": "https://www.roblox.com/games/1458767429/ABA",
+      "type": "primary",
+      "access": "web page and public Roblox universe 578392296 API",
+      "checkedAt": "2026-11-09",
+      "scope": "Product identity and Dogs Studios: South creator",
+      "limits": "Experience last-updated timestamp is not a balance patch number; no gameplay performed."
+    },
+    "z_guide": {
+      "url": "https://www.ofzenandcomputing.com/z-universe-energy-burst-tier-list/",
+      "type": "secondary",
+      "access": "GET 200 + web rendered source",
+      "checkedAt": "2026-11-09",
+      "scope": "52 selected local names occur in third-party article; tiers not adopted",
+      "limits": "Current client roster and claimed combat mechanics not independently verified; article calls the developer Funz Mobile while the linked live listing names Kauai Rooster Games."
+    },
+    "z_store": {
+      "url": "https://play.google.com/store/apps/details?id=com.fhgbfghj.aekq",
+      "type": "primary",
+      "access": "web rendered store listing",
+      "checkedAt": "2026-11-09",
+      "scope": "App identity, Kauai Rooster Games, Android role-playing category and team-building description",
+      "limits": "No public complete character stat sheet or tested best team. Store showed Oct 13, 2026 in this retrieval; localized date differs from sibling agent's Oct 12 observation, so no balance version is inferred."
+    }
+  },
+  "methods": {
+    "pokebonk": {
+      "command": "git show origin/main:src/data/pokebonk-partners.js",
+      "exitCode": 0,
+      "comparison": "Parse all 79 objects, match against 79 rendered source rows L77–L342, normalize whitespace, Nidoran sex suffixes, curly apostrophes and HTML quotes. Compare name/type/role/passive/challenge independently.",
+      "count": 79,
+      "matches": 79,
+      "failures": 0,
+      "performedBy": "content_evidence"
+    },
+    "aba_z": {
+      "command": "node --input-type=module -e (import KEYWORD_BY_SLUG and rosterOf; fetch sources[0].url; strip HTML tags/entities; normalize whitespace and NFKC; case-insensitive includes for each local name)",
+      "exitCode": 0,
+      "performedBy": "seo_evidence",
+      "evidenceReceivedAt": "2026-11-09T03:54:00Z",
+      "aba": {
+        "httpStatus": 200,
+        "checkedAt": "2026-11-09T03:44:29.587Z",
+        "names": 37,
+        "matches": 37
+      },
+      "z": {
+        "httpStatus": 200,
+        "checkedAt": "2026-11-09T03:44:34.212Z",
+        "names": 52,
+        "matches": 52
+      },
+      "limits": "Not a structured roster parse; names occurring in prose count; no snapshot hash was captured."
+    },
+    "bfdi": {
+      "tool": "web search + open",
+      "performedBy": "content_evidence",
+      "names": 26,
+      "identityEvidence": "Secondary BFB contestant index contains all 26. Character summary searches inform original, explicitly subjective preference notes.",
+      "primaryVideoWatchPerformed": false,
+      "humanReview": "PENDING",
+      "limits": "Primary episode metadata and official book listing are verified; individual episode scenes and the latest seasons require independent human review."
+    }
+  },
+  "pages": [
+    {
+      "slug": "pokebonk",
+      "status": "DONE",
+      "verificationStatus": "HISTORICAL_ROSTER_ONLY",
+      "rosterCount": 79,
+      "unranked": true,
+      "gameVersion": "v0.8.13 Kanto snapshot",
+      "sourceIds": [
+        "pokebonk_wiki",
+        "pokebonk_news",
+        "pokebonk_game"
+      ],
+      "humanReview": "PENDING",
+      "openRisks": [
+        "Current 138-member roster is not fully represented.",
+        "Historical passives/challenges may differ from the current game.",
+        "No controlled strength, mode or best-partner data."
+      ],
+      "items": [
+        {
+          "name": "Bulbasaur",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 77,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Charmander",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 80,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Squirtle",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 83,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Caterpie",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 86,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Weedle",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 89,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Pidgey",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 92,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Rattata",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 95,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Spearow",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 98,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Ekans",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 101,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Pikachu",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 104,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Sandshrew",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 107,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Nidoran (Female)",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 110,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Nidoran (Male)",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 113,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Clefairy",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 116,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Vulpix",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 119,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Jigglypuff",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 122,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Zubat",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 125,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Oddish",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 128,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Paras",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 131,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Venonat",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 134,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Diglett",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 137,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Meowth",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 140,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Psyduck",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 143,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Mankey",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 146,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Growlithe",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 149,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Poliwag",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 152,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Abra",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 155,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Machop",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 158,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Bellsprout",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 161,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Tentacool",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 164,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Geodude",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 167,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Ponyta",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 170,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Slowpoke",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 173,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Magnemite",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 176,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Farfetch'd",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 179,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Doduo",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 182,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Seel",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 185,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Grimer",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 188,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Shellder",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 191,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Gastly",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 194,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Onix",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 197,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Drowzee",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 200,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Krabby",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 203,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Voltorb",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 206,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Exeggcute",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 209,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Cubone",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 212,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Hitmonlee",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 215,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Hitmonchan",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 219,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Lickitung",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 223,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Koffing",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 227,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Rhyhorn",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 230,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Chansey",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 234,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Tangela",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 238,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Kangaskhan",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 242,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Horsea",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 246,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Goldeen",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 249,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Staryu",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 252,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Mr. Mime",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 255,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Scyther",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 258,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Jynx",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 261,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Electabuzz",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 265,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Magmar",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 269,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Pinsir",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 273,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Tauros",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 277,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Magikarp",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 281,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Lapras",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 284,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Ditto",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 288,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Eevee",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 292,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Porygon",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 296,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Omanyte",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 300,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Kabuto",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 304,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Aerodactyl",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 308,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Snorlax",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 312,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Articuno",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 316,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Zapdos",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 321,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Moltres",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 326,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Dratini",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 331,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Mewtwo",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 335,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        },
+        {
+          "name": "Mew",
+          "sourceUrl": "https://pokebonkguide.wiki/pokemon-list/",
+          "sourceLine": 340,
+          "snapshot": "v0.8.13 Kanto",
+          "status": "MATCHES_HISTORICAL_SOURCE",
+          "matchedFields": [
+            "name",
+            "type",
+            "role",
+            "passive",
+            "challengePrerequisite"
+          ],
+          "strengthRank": null,
+          "currentBuildMechanicsTested": false
+        }
+      ]
+    },
+    {
+      "slug": "bfdi-characters",
+      "status": "DONE",
+      "verificationStatus": "SELECTED_CAST_AND_SUBJECTIVE_NOTES",
+      "rosterCount": 26,
+      "completeRoster": false,
+      "scope": "Selected BFDI/BFDIA/BFB contestants; starter order intentionally favours original-series relationships and comedy.",
+      "sourceIds": [
+        "bfdi_first",
+        "bfdi_finale",
+        "bfdi_bfb",
+        "bfdi_book",
+        "bfdi_wiki"
+      ],
+      "humanReview": "PENDING",
+      "openRisks": [
+        "Character notes use secondary search-indexed summaries, not fresh episode viewing.",
+        "No latest TPOT or complete series review.",
+        "Starter tiers are subjective and are not official results or user votes."
+      ],
+      "items": [
+        {
+          "name": "Firey",
+          "seriesReference": "BFDI contestant",
+          "starter": "S",
+          "reason": "Subjective S: his conflict with Leafy gives the original finale an emotional centre; this values their relationship over challenge results.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Firey",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Leafy",
+          "seriesReference": "BFDI contestant",
+          "starter": "S",
+          "reason": "Subjective S: the tension between her helpful image and troubled friendships makes her a compelling counterpart to Firey.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Leafy",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Bubble",
+          "seriesReference": "BFDI contestant",
+          "starter": "S",
+          "reason": "Subjective S: her fragility and difficulty asserting herself make the alliance scenes memorable; this is a character preference, not durability advice.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Bubble",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Coiny",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: his recurring rivalry with Firey supplies a clear comic contrast, while this board gives the finale's central relationships more weight.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Coiny",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Pin",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: her assertive approach to leadership creates useful character conflict. A ranking focused on a different season may judge that behaviour differently.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Pin",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Needle",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: her reaction to the nickname Needy is an immediately recognisable running joke; viewers who prefer quieter comedy may place her lower.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Needle",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Ice Cube",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: quiet delivery, resentment and the wish to belong give her alliance scenes a distinctive tone.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Ice_Cube",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Book",
+          "seriesReference": "BFDIA contestant",
+          "starter": "A",
+          "reason": "Subjective A: her strained relationship with Pencil's alliance adds a contrasting viewpoint. This preference concerns the story, not how well she performs in challenges.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Book",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Match",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: her double act with Pencil gives the alliance a recognisable social dynamic, though its treatment of others can make her divisive.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Match",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Pencil",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: her alliance leadership drives interpersonal conflict. Enjoying that role does not mean endorsing how she treats its members.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Pencil",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Pen",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: the relaxed friendship with Eraser and Blocky balances louder personalities; a board prioritising dramatic arcs could place him lower.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Pen",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Eraser",
+          "seriesReference": "BFDI contestant",
+          "starter": "A",
+          "reason": "Subjective A: impatient reactions and the friendship with Pen give him a comic role distinct from the alliance leaders.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Eraser",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Spongy",
+          "seriesReference": "BFDI contestant",
+          "starter": "B",
+          "reason": "Subjective B: the contrast between his large presence and treatment by the others provides character tension, but it is not this board's main preference.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Spongy",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Woody",
+          "seriesReference": "BFDI contestant",
+          "starter": "B",
+          "reason": "Subjective B: his fearful reactions support the early comedy. A BFB-focused board that values his growing confidence could reasonably put him much higher.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Woody",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Blocky",
+          "seriesReference": "BFDI contestant",
+          "starter": "B",
+          "reason": "Subjective B: prank-based comedy gives him a clear identity; this board favours the relationship stories over repeated pranks.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Blocky",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Tennis Ball",
+          "seriesReference": "BFDI contestant",
+          "starter": "B",
+          "reason": "Subjective B: curiosity and his partnership with Golf Ball are appealing supporting dynamics. A board centred on problem-solving could rank him higher.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Tennis_Ball",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Golf Ball",
+          "seriesReference": "BFDI contestant",
+          "starter": "B",
+          "reason": "Subjective B: her planning and forceful leadership create comedy and friction, while this starter order puts more weight on other relationships.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Golf_Ball",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Rocky",
+          "seriesReference": "BFDI contestant",
+          "starter": "B",
+          "reason": "Subjective B: his recurring gross-out gag is recognisable, but repetition matters less here than changing relationships.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Rocky",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Flower",
+          "seriesReference": "BFDI contestant",
+          "starter": "B",
+          "reason": "Subjective B: this position reflects her abrasive original-season portrayal. A BFB-only character-development list could differ substantially.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Flower",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Yellow Face",
+          "seriesReference": "BFDIA contestant",
+          "starter": "B",
+          "reason": "Subjective B: advertisement jokes give him a distinctive voice; viewers who value that style more than the original cast's friendships may raise him.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Yellow_Face",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "David",
+          "seriesReference": "BFDI contestant",
+          "starter": "C",
+          "reason": "Subjective C: his repeated catchphrase works as a brief joke, while this board prefers characters with more relationship material.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/David",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Dora",
+          "seriesReference": "BFDIA contestant",
+          "starter": "C",
+          "reason": "Subjective C: the island-eating premise is memorable, but this original-series-focused order gives her less weight than the central relationship arcs.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Dora",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Liy",
+          "seriesReference": "BFB contestant",
+          "starter": "C",
+          "reason": "Subjective C: her curiosity offers a different BFB viewpoint; a ranking of BFB or later stories should reassess this original-series-biased placement.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Liy",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Lollipop",
+          "seriesReference": "BFB contestant",
+          "starter": "C",
+          "reason": "Subjective C: sharp sarcasm is her appeal, but this board favours the original BFDI relationships. A BFB dialogue-focused ranking may place her much higher.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Lollipop",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Taco",
+          "seriesReference": "BFB contestant",
+          "starter": "B",
+          "reason": "Subjective B: resourcefulness and misunderstandings with her team provide a story to discuss. A BFB-only board could give those conflicts more weight.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Taco",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        },
+        {
+          "name": "Bell",
+          "seriesReference": "BFB contestant",
+          "starter": "C",
+          "reason": "Subjective C: the mystery around her string gives her a distinctive hook, but this board weights the original cast's relationships more heavily.",
+          "identitySource": "https://battlefordreamisland.fandom.com/wiki/BFB",
+          "characterReference": "https://battlefordreamisland.fandom.com/wiki/Bell",
+          "status": "SECONDARY_REFERENCE_WITH_SUBJECTIVE_NOTE",
+          "humanReview": "PENDING",
+          "officialTier": false
+        }
+      ]
+    },
+    {
+      "slug": "aba",
+      "status": "DONE",
+      "verificationStatus": "SELECTED_NAMES_ONLY",
+      "rosterCount": 37,
+      "completeRoster": false,
+      "unranked": true,
+      "sourceIds": [
+        "aba_guide",
+        "aba_game"
+      ],
+      "humanReview": "PENDING",
+      "openRisks": [
+        "Guide is 1v1-specific, not evidence for 2v2/3v3/public play.",
+        "Variant names remain ambiguous for some fighters.",
+        "No verified balance patch or comparative gameplay tests."
+      ],
+      "items": [
+        {
+          "name": "Yuji Itadori",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Krillin",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Big Mom",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Aokiji",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Jolyne Cujoh",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Asta",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Trafalgar Law",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Shanks",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Ichigo",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Kakashi",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Coyote Starrk",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Future Trunks",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Natsu",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Accelerator",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Mash Kyrielight",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Whitebeard",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Illya",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Gilgamesh",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Guts",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Ryuko Matoi",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Joseph Joestar",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Sinon",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Satsuki Kiryuin",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Aizen",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Illumi",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Kirito",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Vegito",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Might Guy",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Byakuya",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Yoruichi",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Kisuke",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Hisoka",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Afro Samurai",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Yusuke Urameshi",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Ishtar",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Misaka Mikoto",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Tokita Ohma",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "aba_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        }
+      ]
+    },
+    {
+      "slug": "z-universe-energy-burst",
+      "status": "DONE",
+      "verificationStatus": "THIRD_PARTY_NAMES_ONLY",
+      "rosterCount": 52,
+      "completeRoster": false,
+      "unranked": true,
+      "sourceIds": [
+        "z_guide",
+        "z_store"
+      ],
+      "humanReview": "PENDING",
+      "openRisks": [
+        "No complete primary character roster or stat sheet.",
+        "Developer naming differs between third-party guide and live linked store.",
+        "No verified best team, substitutes, rarity system or current-version strength tests."
+      ],
+      "items": [
+        {
+          "name": "Super Saiyan Kale",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Goku Black",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Tournament of Power No. 17",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Mystic Gohan",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Blue Vegeta",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Android 16",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Kami-Piccolo",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Trunks",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Gohan",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Vegito",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Frieza",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Majin Buu",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Cooler",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Android 21",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Toppo",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Full Power Master Roshi",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Android 18",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan 4 Vegeta",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Caulifla",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Son Goku",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Vegeta",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Master Shen",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Pikkon",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Krillin",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Ginyu",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Bojack",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Ribrianne",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Botamo",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Android 17",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "East Supreme Kai Shin",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Gotenks",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Cell",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Android 13",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Super Saiyan Cabba",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "King Cold",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Dabura",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Bardock",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Janemba",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Turles",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Xiaofang",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Kakunsa",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Uub",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Wizard Babidi",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Frost",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Piccolo",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Recoome",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Spopovich",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Android 19",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Son Goten",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Trunks (Kid)",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Tien Shinhan",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        },
+        {
+          "name": "Yamcha",
+          "status": "NAME_PRESENT_IN_THIRD_PARTY_GUIDE",
+          "sourceId": "z_guide",
+          "strengthRank": null,
+          "currentGameIdentityVerified": false
+        }
+      ]
+    }
+  ],
+  "publicationRules": [
+    "No source match alone can grant a strength tier.",
+    "Do not present agent review as human approval.",
+    "Keep source checkedAt, contentUpdatedAt, editorial review and trend check separate.",
+    "Block new factual performance claims without a versioned primary source or reproducible test evidence.",
+    "Do not add new pages or imply a complete roster from these selected lists."
+  ]
+}
