@@ -8,6 +8,7 @@
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { createSiteConfig } from "../src/config/site.js";
@@ -59,7 +60,7 @@ test("the product image is absolute, crawlable and large enough for a rich resul
   // The claim "there is an image at that URL" is only true if the file ships
   // in public/ at the path the markup names.
   const path = new URL(images[0]).pathname;
-  const { width, height } = pngSize(new URL(`../public${path}`, import.meta.url).pathname);
+  const { width, height } = pngSize(fileURLToPath(new URL(`../public${path}`, import.meta.url)));
   assert.ok(width >= 500 && height >= 300, `${path} is ${width}x${height}, too small to show`);
 });
 

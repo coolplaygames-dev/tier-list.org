@@ -7,8 +7,8 @@ import { adsTxt } from "../src/seo/files.js";
 import { renderDocument } from "../src/ui/layout.js";
 import { renderEmbed } from "../src/pages/embed.js";
 
-const CLIENT = "";
-const LINE = "google.com, , DIRECT, f08c47fec0942fa0\n";
+const CLIENT = "ca-pub-6518671486815701";
+const LINE = "google.com, pub-6518671486815701, DIRECT, f08c47fec0942fa0\n";
 
 function siteWith(client) {
   return createSiteConfig({
@@ -45,15 +45,15 @@ test("a public page carries the AdSense account meta and strict PVUV AdGuard wit
 });
 
 test("the loader follows the configured publisher instead of a second hardcoded id", () => {
-  const other = "";
+  const other = "ca-pub-1234567890123456";
   const html = page("/tier-lists", other);
   assert.match(html, new RegExp(`data-adclient="${other}"`));
   assert.equal(html.includes(CLIENT), false);
-  assert.equal(adsTxt(siteWith(other)), "google.com, , DIRECT, f08c47fec0942fa0\n");
+  assert.equal(adsTxt(siteWith(other)), "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n");
 });
 
 test("ads.txt authorises the same publisher the pages call, with the ca- prefix removed", () => {
-  assert.equal(adsensePublisher(CLIENT), "");
+  assert.equal(adsensePublisher(CLIENT), "pub-6518671486815701");
   assert.equal(adsTxt(siteWith(CLIENT)), LINE);
 });
 
@@ -75,7 +75,7 @@ test("a missing publisher serves no ad tag and an empty ads.txt", () => {
 });
 
 test("a malformed publisher fails while the config is built", () => {
-  for (const client of ["", "ca-pub-268", "<script>", "ca-pub-not-a-number"]) {
+  for (const client of ["pub-6518671486815701", "ca-pub-268", "<script>", "ca-pub-not-a-number"]) {
     assert.throws(
       () => createSiteConfig({ SITE_ORIGIN: "https://tier-list.org", ADSENSE_CLIENT: client }),
       /invalid ADSENSE_CLIENT/,

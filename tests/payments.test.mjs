@@ -538,7 +538,7 @@ test("the analytics container may answer on its own beacon host", () => {
 test("no ad script loads on the pages where money changes hands", () => {
   const advertised = createSiteConfig({
     SITE_ORIGIN: "https://tier-list.org",
-    ADSENSE_CLIENT: "",
+    ADSENSE_CLIENT: "ca-pub-6518671486815701",
     GA_MEASUREMENT_ID: "G-TEST",
   });
   const page = (path) =>
@@ -548,7 +548,7 @@ test("no ad script loads on the pages where money changes hands", () => {
   assert.equal(readerHtml.includes("adsbygoogle.js"), false);
   assert.match(readerHtml, /https:\/\/pvuv\.liangchenmei\.com\/f\.js/);
   assert.match(readerHtml, /data-adguard="strict"/);
-  assert.match(readerHtml, /data-adclient=""/);
+  assert.match(readerHtml, /data-adclient="ca-pub-6518671486815701"/);
   assert.match(readerHtml, /googletagmanager\.com/);
   // Checkout stays clean of advertising but keeps the purchase measurable.
   for (const path of ["/pricing", "/order/success"]) {
