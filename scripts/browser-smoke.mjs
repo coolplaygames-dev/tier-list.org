@@ -78,7 +78,7 @@ async function routeRequest(route, evidence) {
   // Cloudflare injects an integrity hash for this public script. Let the real
   // bytes load, then suppress its telemetry POST; an empty stub breaks SRI.
   if (url.hostname === "static.cloudflareinsights.com" && request.method() === "GET") return route.continue();
-  const analytics = /(^|\.)(google-analytics\.com|googletagmanager\.com|googlesyndication\.com|doubleclick\.net|plausible\.io|click\.pageview\.click|cloudflareinsights\.com)$/.test(url.hostname);
+  const analytics = /(^|\.)(plausible\.io|click\.pageview\.click|cloudflareinsights\.com)$/.test(url.hostname);
   const policy = requestPolicy(target, request.url(), request.method());
   if (analytics || policy === "suppress-telemetry") {
     evidence.suppressedRequests++;

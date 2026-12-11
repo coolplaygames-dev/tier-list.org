@@ -124,7 +124,6 @@ test("maker exposes tier settings, row controls and a login prompt", () => {
   assert.doesNotMatch(html, /style="/);
 });
 
-// GA4: 103 activations produced 6 exports or shares in the week to 2026-11-03.
 // The first placement is the only moment the visitor owns something worth
 // keeping, so the two ways to keep it are offered there.
 test("the first placement offers a share link and a PNG", () => {
@@ -1515,7 +1514,7 @@ test("maker renders live community agreement score and biggest hot take markup w
   const plausible = [];
   const sent = [];
   const analyticsCtx = {
-    window: { plausible: (name) => plausible.push(name), gtag() {} },
+    window: { plausible: (name) => plausible.push(name) },
     location: { pathname: "/tier-list/genshin-impact" },
     sessionStorage: { getItem: () => null, setItem() {} },
     fetch: async (_, init) => { sent.push(JSON.parse(init.body).name); return { ok: true }; },

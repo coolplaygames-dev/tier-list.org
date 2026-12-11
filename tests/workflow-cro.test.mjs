@@ -17,8 +17,6 @@ import { escapeHtml } from "../src/ui/escape.js";
 const ENV = {
   SITE_ORIGIN: "https://tier-list.org",
   FALLBACK_KEYWORDS: "true",
-  ADSENSE_CLIENT: "",
-  GA_MEASUREMENT_ID: "G-TEST",
   DB: { prepare() { throw new Error("Offline database fixture"); } },
 };
 

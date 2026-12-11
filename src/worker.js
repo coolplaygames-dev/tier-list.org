@@ -41,7 +41,7 @@ import { PAGE_REDIRECTS } from "./data/curation.js";
 import { slugFromQuery, slugFromTerm } from "./lib/terms.js";
 import { WINDOWS } from "./trends/google-trends.js";
 import { sendDigest } from "./notify/feishu.js";
-import { adsTxt, llmsFullTxt, llmsTxt, robotsTxt, sitemapXml } from "./seo/files.js";
+import { llmsFullTxt, llmsTxt, robotsTxt, sitemapXml } from "./seo/files.js";
 import { isCuratedIndexBoard } from "./seo/index-curation.js";
 import { pageMeta } from "./seo/meta.js";
 import { renderDocument } from "./ui/layout.js";
@@ -252,7 +252,6 @@ async function handleRequest({ request, env, site, url, ctx }) {
   }
 
   if (path === "/robots.txt") return textFile(robotsTxt(site), "text/plain; charset=utf-8");
-  if (path === "/ads.txt") return textFile(adsTxt(site), "text/plain; charset=utf-8");
   if (path === "/sitemap.xml") {
     const pages = await loadPublished(env);
     const curatedPages = pages.filter(isCuratedIndexBoard);

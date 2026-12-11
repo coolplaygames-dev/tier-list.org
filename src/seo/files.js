@@ -5,7 +5,6 @@ import { MAKER_LANDINGS, isMakerLandingIndexable, makerLandingHref } from "../da
 import { indexableFacets } from "../content/facets.js";
 import { isCuratedBoardSlug } from "./index-curation.js";
 import { BLOG_POSTS, postPath } from "../content/blog.js";
-import { adsensePublisher } from "../config/site.js";
 
 const STATIC_PATHS = [
   ["/", "1.0", "daily", "2026-10-27"],
@@ -203,16 +202,6 @@ ${pages
   )
   .join("\n")}
 `;
-}
-
-const GOOGLE_ADS_CERTIFICATION = "f08c47fec0942fa0";
-
-export function adsTxt(site) {
-  const publishers = [site?.adsenseClient, ...(site?.adsenseExtraClients || [])]
-    .map(adsensePublisher)
-    .filter(Boolean);
-  if (!publishers.length) return "";
-  return publishers.map((publisher) => `google.com, ${publisher}, DIRECT, ${GOOGLE_ADS_CERTIFICATION}\n`).join("");
 }
 
 function xmlEscape(value) {

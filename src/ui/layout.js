@@ -55,7 +55,7 @@ export function renderDocument({
 <meta name="twitter:image" content="${escapeHtml(site.origin)}/og.png">
 <meta name="theme-color" content="#0a0b0f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
-${renderMarketingTags({ site, nonce, path, status })}
+${renderMarketingTags({ site, nonce, path })}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -200,32 +200,15 @@ export function renderFooter(site) {
 </footer>`;
 }
 
-function renderMarketingTags({ site, nonce, path, status = 200 }) {
+function renderMarketingTags({ site, nonce, path }) {
   const privatePath = path.startsWith("/admin") || path.startsWith("/account") || path.startsWith("/login") || path.startsWith("/t/") || path.startsWith("/a/") || path.startsWith("/d/") || path.startsWith("/api");
   if (privatePath) return "";
-  // No ad script on pages where money changes hands or on error pages (404+).
-  // Static adsbygoogle.js is never emitted unconditionally: PVUV Strict
-  // Real-Human Mode injects it on ad-allowed pages only after human
-  // verification, preserving ownership verification via <meta>.
-  const moneyPath = path === "/pricing" || path === "/4k-tier-list-export" || path.startsWith("/order");
-  const isError = Number(status) >= 400;
-  const allowAds = Boolean(site.adsenseClient) && !moneyPath && !isError;
-  const adsenseMeta = allowAds
-    ? `<meta name="adsense-slot-removed" content="${escapeHtml(site.adsenseClient)}">`
-    : "";
-  const adGuardAttrs = allowAds
-    ? ` data-adguard="strict" data-adclient="${escapeHtml(site.adsenseClient)}"`
-    : "";
-  const pvuv = `<script defer nonce="${escapeHtml(nonce)}" src="https://pvuv.liangchenmei.com/f.js" data-site="qfajhREC" data-api="https://in-pvuv.liangchenmei.com"${adGuardAttrs}></script>`;
-  const ga = site.gaMeasurementId
-    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(site.gaMeasurementId)}"></script>
-<script nonce="${escapeHtml(nonce)}">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${escapeHtml(site.gaMeasurementId)}',{anonymize_ip:true});</script>`
-    : "";
+  const pvuv = `<script defer nonce="${escapeHtml(nonce)}" src="https://pvuv.liangchenmei.com/f.js" data-site="qfajhREC" data-api="https://in-pvuv.liangchenmei.com"></script>`;
   const plausible = site.plausibleOrigin
     ? `<script defer data-domain="${escapeHtml(site.host)}" src="${escapeHtml(site.plausibleOrigin)}/js/script.js"></script>
 <script nonce="${escapeHtml(nonce)}">window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};</script>`
     : "";
-  return `${adsenseMeta}${pvuv}${ga}${plausible}`;
+  return `${pvuv}${plausible}`;
 }
 
 function isCurrent(path, href) {

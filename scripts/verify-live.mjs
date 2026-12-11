@@ -2,18 +2,6 @@
 // Post-deploy checks that a browser would notice: the health tag, SSR output,
 // the sitemap and the security headers. Exit 0 only if every check passes.
 
-import { readFileSync } from "node:fs";
-import { adsTxt } from "../src/seo/files.js";
-import { createSiteConfig } from "../src/config/site.js";
-
-function productionAdsenseConfig() {
-  const source = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  const client = source.match(/"ADSENSE_CLIENT"\s*:\s*"(ca-pub-\d{16})"/)?.[1];
-  if (!client) throw new Error("wrangler.jsonc is missing a valid ADSENSE_CLIENT");
-  const extra = source.match(/"ADSENSE_EXTRA_CLIENTS"\s*:\s*"([^"]*)"/)?.[1] || "";
-  return { client, extra };
-}
-
 const BASE = (process.env.BASE_URL || "https://tier-list.org").replace(/\/$/, "");
 const EXPECT_SHA = process.env.EXPECT_SHA || "";
 const failures = [];
@@ -86,34 +74,14 @@ for (const path of ["/privacy", "/terms"]) {
 const robots = await get("/robots.txt");
 check("robots sitemap", robots.body.includes("Sitemap:"), "missing sitemap declaration");
 check("robots admin", robots.body.includes("Disallow: /admin"), "admin is crawlable");
-check("robots allows ads.txt", !/Disallow:\s*\/ads\.txt/.test(robots.body), "ads.txt is blocked");
 
-const { client, extra } = productionAdsenseConfig();
-const adsSite = createSiteConfig({
-  SITE_ORIGIN: "https://tier-list.org",
-  ADSENSE_CLIENT: client,
-  ADSENSE_EXTRA_CLIENTS: extra,
-});
-const expectedAds = adsTxt(adsSite);
-const ads = await get("/ads.txt");
-check("ads.txt 200", ads.response.status === 200, String(ads.response.status));
-check("ads.txt body", ads.body === expectedAds, JSON.stringify(ads.body));
-check("ads.txt plain", (ads.response.headers.get("content-type") || "").includes("text/plain"), ads.response.headers.get("content-type") || "missing");
 const advertised = await get("/");
-check("home adsense meta", advertised.body.includes(`name="adsense-slot-removed" content="${adsSite.adsenseClient}"`), "missing account meta");
-check("home no static adsbygoogle.js", !advertised.body.includes("adsbygoogle.js"), "static adsbygoogle.js present");
 check(
-  "home strict pvuv adguard",
+  "home pvuv beacon",
   advertised.body.includes('src="https://pvuv.liangchenmei.com/f.js"') &&
-    advertised.body.includes('data-site="qfajhREC"') &&
-    advertised.body.includes('data-adguard="strict"') &&
-    advertised.body.includes(`data-adclient="${adsSite.adsenseClient}"`),
-  "missing strict pvuv adguard",
+    advertised.body.includes('data-site="qfajhREC"'),
+  "missing pvuv beacon",
 );
-for (const path of ["/pricing", "/login"]) {
-  const quiet = await get(path);
-  check(`${path} has no ad script`, quiet.response.status === 200 && !quiet.body.includes("adsbygoogle.js") && !quiet.body.includes("data-adguard"), "ad script present");
-}
 
 const legacy = await get("/t/not-a-list");
 check("missing list 404", legacy.response.status === 404, String(legacy.response.status));
@@ -124,7 +92,6 @@ const order = await get("/order/success?session_id=cs_not_a_real_session");
 check("order page 200", order.response.status === 200, String(order.response.status));
 check("order page noindex", order.body.includes('name="robots" content="noindex'), "missing noindex");
 check("order page honest", order.body.includes("could not find that order"), "claims an order it cannot find");
-check("order has no ad script", !order.body.includes("adsbygoogle.js"), "ad script on receipt");
 
 // A query pasted into the address bar is a path, not a board slug. Both the
 // typed form and a bare role word must land on a published board with a 301.

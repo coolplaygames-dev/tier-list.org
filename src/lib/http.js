@@ -143,7 +143,7 @@ export function securityHeaders(nonce, { payments = false, analyticsOrigin = "" 
   return {
     "content-security-policy": [
       "default-src 'self'",
-      `script-src 'self' 'nonce-${nonce}' https://pvuv.liangchenmei.com https:// https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com${payScripts}`,
+      `script-src 'self' 'nonce-${nonce}' https://pvuv.liangchenmei.com https://${payScripts}`,
       // The checkout sheet injects its own <style> inside a shadow root, and a
       // shadow root cannot carry this page's nonce. `'unsafe-inline'` is the
       // only thing that admits it — and a nonce in the same directive makes the
@@ -155,26 +155,15 @@ export function securityHeaders(nonce, { payments = false, analyticsOrigin = "" 
       payments
         ? "style-src 'self' 'unsafe-inline' https://pay.yito.ai"
         : `style-src 'self' 'nonce-${nonce}'`,
-      // AdSense positions its own slot with a style attribute ("display:none"
-      // while it measures). Nonces cannot cover attributes, so without this the
-      // browser blocks the attribute and logs a CSP error on every board page.
-      // This relaxes style attributes only; <style> blocks stay nonce-gated.
+      // A few admin and shared templates still use inline style attributes.
+      // Nonces cannot cover attributes, so without this the browser blocks them
+      // and logs a CSP error; <style> blocks stay nonce-gated.
       "style-src-attr 'unsafe-inline'",
-      `img-src 'self' data: blob: https://*.google.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.adtrafficquality.google${payImages}`,
+      `img-src 'self' data: blob:${payImages}`,
       "font-src 'self'",
-      // GA4 is loaded through a Google Tag Manager container, and that container
-      // sends its own `td` beacon back to www.googletagmanager.com as well as to
-      // Google Analytics. Listing only the analytics hosts blocks the container's
-      // own ping, which shows up as a CSP console error on an otherwise clean
-      // page and quietly costs measurement.
-      `connect-src 'self' https://in-pvuv.liangchenmei.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https:// https://*.googlesyndication.com https://*.adtrafficquality.google${payConnect}${analyticsOrigin ? ` ${analyticsOrigin}` : ""}`,
+      `connect-src 'self' https://in-pvuv.liangchenmei.com https://${payConnect}${analyticsOrigin ? ` ${analyticsOrigin}` : ""}`,
       "media-src 'self' blob:",
-      // AdSense frames two more origins that the slot itself never shows: an
-      // ad-traffic-quality runner and a reCAPTCHA check. Neither renders user
-      // content, and blocking them is how a publisher accidentally tells Google
-      // its invalid-traffic signal was tampered with — the frames are how that
-      // signal arrives. They are allowed by name, not by wildcard.
-      `frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com${payFrames}`,
+      payments ? `frame-src ${payFrames.trim()}` : "frame-src 'none'",
       "object-src 'none'",
       "base-uri 'none'",
       "form-action 'self'",

@@ -521,42 +521,19 @@ test("third-party payment hosts are allow-listed only where a card is taken", ()
   assert.ok(!/script-src[^;]*'unsafe-inline'/.test(paying));
 });
 
-test("the analytics container may answer on its own beacon host", () => {
-  // GA4 arrives through a GTM container that posts back to
-  // www.googletagmanager.com/td. Allowing the script but not the beacon fails
-  // silently on the page and loudly in the console.
-  for (const policy of [
-    securityHeaders("n1")["content-security-policy"],
-    securityHeaders("n1", { payments: true })["content-security-policy"],
-  ]) {
-    assert.match(policy, /connect-src[^;]*https:\/\/www\.googletagmanager\.com/);
-  }
-});
-
 // ------------------------------------------------- the page that takes money
 
-test("no ad script loads on the pages where money changes hands", () => {
-  const advertised = createSiteConfig({
+test("the pvuv beacon loads on public pages", () => {
+  const site = createSiteConfig({
     SITE_ORIGIN: "https://tier-list.org",
-    ADSENSE_CLIENT: "ca-pub-6518671486815701",
-    GA_MEASUREMENT_ID: "G-TEST",
   });
   const page = (path) =>
-    renderDocument({ site: advertised, meta: { title: "t", description: "d" }, body: "", nonce: "n1", path });
-  // A reader page wires strict PVUV AdGuard instead of static adsbygoogle.js.
+    renderDocument({ site, meta: { title: "t", description: "d" }, body: "", nonce: "n1", path });
   const readerHtml = page("/tier-lists");
-  assert.equal(readerHtml.includes("adsbygoogle.js"), false);
   assert.match(readerHtml, /https:\/\/pvuv\.liangchenmei\.com\/f\.js/);
-  assert.match(readerHtml, /data-adguard="strict"/);
-  assert.match(readerHtml, /data-adclient="ca-pub-6518671486815701"/);
-  assert.match(readerHtml, /googletagmanager\.com/);
-  // Checkout stays clean of advertising but keeps the purchase measurable.
   for (const path of ["/pricing", "/order/success"]) {
     const html = page(path);
-    assert.ok(!html.includes("adsbygoogle.js"), `${path} must not load an ad script`);
-    assert.ok(!html.includes("data-adguard"), `${path} must not emit data-adguard`);
-    assert.ok(!html.includes("data-adclient"), `${path} must not emit data-adclient`);
-    assert.match(html, /googletagmanager\.com/);
+    assert.match(html, /https:\/\/pvuv\.liangchenmei\.com\/f\.js/);
   }
 });
 

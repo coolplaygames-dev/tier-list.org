@@ -25,7 +25,7 @@ if (suiteFilter) for (const name of suiteFilter) assert(suites[name], `Unknown s
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const out = resolve(process.env.CORE_REPORT_DIR || `artifacts/quality-20261109/runtime/${stamp}`);
 mkdirSync(out, { recursive: true });
-const sourcePaths = ["scripts/core-e2e.mjs", "public/maker.js", "public/analytics.js", "src/worker.js", "src/ui/maker.js", "src/ui/styles.js", "src/api/lists.js", "src/api/uploads.js", "src/pages/maker.js", "src/pages/shared.js", "src/pages/embed.js", "src/pages/home.js", "src/pages/directory.js", "src/content/search.js"];
+const sourcePaths = ["scripts/core-e2e.mjs", "public/maker.js", "src/worker.js", "src/ui/maker.js", "src/ui/styles.js", "src/api/lists.js", "src/api/uploads.js", "src/pages/maker.js", "src/pages/shared.js", "src/pages/embed.js", "src/pages/home.js", "src/pages/directory.js", "src/content/search.js"];
 const fingerprints = () => Object.fromEntries(sourcePaths.map((path) => [path, createHash("sha256").update(readFileSync(path)).digest("hex")]));
 const report = {
   startedAt: new Date().toISOString(), origin: target.origin,
@@ -500,7 +500,7 @@ async function focusedPages(test) {
       navigationDurationMs: performance.getEntriesByType("navigation")[0]?.duration ?? null,
     }));
     assert(measurements.documentWidth - measurements.viewportWidth <= 1, `${path} horizontal overflow`);
-    test.evidence.performance.push({ path, ...measurements, environment: "Local unthrottled lab; ads/analytics suppressed" });
+    test.evidence.performance.push({ path, ...measurements, environment: "Local unthrottled lab; analytics suppressed" });
     check(test, `HTTP 200, one H1 and no horizontal overflow: ${path}`);
     if (path === "/") {
       const featured = test.page.getByRole("navigation", { name: "Featured topics" });

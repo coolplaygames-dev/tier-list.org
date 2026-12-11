@@ -187,7 +187,7 @@ function planCard(plan, { pro }) {
       <input class="input" id="${escapeHtml(emailId)}" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" data-buy-email>
       <p class="form-error" data-buy-error role="alert"></p>
       <p class="form-note">One-time, not a subscription. Refunded if the unlock never arrives.</p>
-      <button class="${btnClass}" type="button" data-buy="${escapeHtml(plan.sku)}" data-track="pricing:buy-${escapeHtml(plan.id)}">${escapeHtml(plan.cta)}</button>`
+      <button class="${btnClass}" type="button" disabled data-buy="${escapeHtml(plan.sku)}" data-track="pricing:buy-${escapeHtml(plan.id)}">${escapeHtml(plan.cta)}</button>`
             : ""
     }
   </div>

@@ -29,9 +29,8 @@ test("product events discard personal fields, query strings and nested payloads"
 
 test("passive impressions cannot manufacture Plausible engagement", () => {
   const plausible = [];
-  const ga = [];
   const context = {
-    window: { plausible: (name) => plausible.push(name), gtag: (_, name) => ga.push(name) },
+    window: { plausible: (name) => plausible.push(name) },
     location: { pathname: "/tier-list-maker" },
     sessionStorage: { getItem: () => null },
     fetch: async () => ({ ok: true }),
@@ -39,5 +38,4 @@ test("passive impressions cannot manufacture Plausible engagement", () => {
   runInNewContext(readFileSync(new URL("../public/analytics.js", import.meta.url), "utf8"), context);
   for (const name of ["maker_open", "pricing_view", "maker_activate", "png_export"]) context.window.TierAnalytics.track(name);
   assert.deepEqual(plausible, ["maker_activate", "png_export"]);
-  assert.deepEqual(ga, ["view_board", "maker_open", "pricing_view", "maker_activate", "png_export"]);
 });

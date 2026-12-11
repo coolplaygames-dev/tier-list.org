@@ -24,8 +24,6 @@ const SITE = createSiteConfig({ SITE_ORIGIN: "https://tier-list.org" });
 const ENV = {
   SITE_ORIGIN: "https://tier-list.org",
   FALLBACK_KEYWORDS: "true",
-  ADSENSE_CLIENT: "",
-  GA_MEASUREMENT_ID: "G-TEST",
   DB: { prepare() { throw new Error("Offline database fixture"); } },
 };
 
@@ -193,15 +191,13 @@ test("/templates, /tier-list-maker, /tier-lists, /sitemap.xml and /llms.txt surf
   }
 });
 
-test("/4k-tier-list-export serves honest comparison table, Product/FAQ schema, checkout cards and no AdSense", async () => {
+test("/4k-tier-list-export serves honest comparison table, Product/FAQ schema and checkout cards", async () => {
   const response = await worker.fetch(new Request("https://tier-list.org/4k-tier-list-export"), ENV, { waitUntil() {} });
   assert.equal(response.status, 200);
   const html = await response.text();
   checkDocumentInvariants(html, "/4k-tier-list-export");
 
   assert.equal(/yito/i.test(html), false, "/4k-tier-list-export must never name payment gateway");
-  assert.equal(html.includes("adsbygoogle.js"), false, "/4k-tier-list-export must not load AdSense next to checkout");
-  assert.match(html, /googletagmanager\.com/, "/4k-tier-list-export keeps GA4 analytics");
 
   for (const plan of PLANS) {
     assert.ok(html.includes(formatUsd(plan.priceCents)), `missing price for ${plan.id}`);

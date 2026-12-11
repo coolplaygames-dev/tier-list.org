@@ -61,8 +61,6 @@ function makeEnv(db) {
     SITE_ORIGIN: "https://tier-list.org",
     FALLBACK_KEYWORDS: "true",
     SESSION_SECRET,
-    ADSENSE_CLIENT: "",
-    GA_MEASUREMENT_ID: "G-TEST",
     DB: db,
   };
 }

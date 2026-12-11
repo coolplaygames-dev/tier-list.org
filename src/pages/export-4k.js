@@ -124,7 +124,7 @@ function exportPlanCard(plan, { pro }) {
       <input class="input" id="${escapeHtml(emailId)}" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" data-buy-email>
       <p class="form-error" data-buy-error role="alert"></p>
       <p class="form-note">One-time USD payment — never auto-renews. Or <a href="/pricing#${escapeHtml(plan.id)}">view on Pricing</a>.</p>
-      <button class="${btnClass}" type="button" data-buy="${escapeHtml(plan.sku)}" data-track="export4k:buy-${escapeHtml(plan.id)}">${escapeHtml(plan.cta)}</button>`
+      <button class="${btnClass}" type="button" disabled data-buy="${escapeHtml(plan.sku)}" data-track="export4k:buy-${escapeHtml(plan.id)}">${escapeHtml(plan.cta)}</button>`
             : ""
     }
   </div>

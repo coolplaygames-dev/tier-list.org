@@ -35,7 +35,6 @@ export function renderAbout({ site }) {
 
   <h2 id="data">Data and independence</h2>
   <p>Trend signals come from Google Trends, which normalises each window to its own peak. A score is comparable inside one window, not across windows. The site is not affiliated with Google, any game publisher, studio or franchise named on a page.</p>
-  <p>Public pages carry Google AdSense, which is how the free side of the site is paid for; private pages such as admin, account and login do not. Advertising has no influence on a board: there is no sponsored ranking and no paid placement, and nobody can buy a tier. The <a href="/privacy">privacy policy</a> lists what an ad request sends.</p>
 
   <h2 id="corrections">Corrections</h2>
   <p>If an item is missing, misnamed or placed in a way that is plainly wrong, email <a href="mailto:${escapeHtml(site.supportEmail)}">${escapeHtml(site.supportEmail)}</a> with the page URL, the item and a source if you have one. Corrections are reviewed by hand; they are not applied automatically from an email.</p>
@@ -120,7 +119,7 @@ export function renderPrivacy({ site }) {
     site,
     title: "Privacy Policy",
     description:
-      "What Tier List stores, why it stores it, how long it keeps it and how to delete it, including what Google advertising and analytics see on public pages.",
+      "What Tier List stores, why it stores it, how long it keeps it and how to delete it.",
     path: "/privacy",
     robots: "noindex,follow",
   });
@@ -128,12 +127,12 @@ export function renderPrivacy({ site }) {
     ["What this policy covers", "This policy covers tier-list.org and the maker, vote panel, accounts and admin queue that run on it. It does not cover a third-party site you reach from a link."],
     ["What is stored", "If you sign in: your email address, the time you created the account and the time you last signed in. If you save a list: the title, the board data and an edit token hash. If you vote: the item, the tier you chose and a hashed network identifier. If you buy the optional export upgrade: the email you typed, the amount, the currency, the order status and the provider's order reference. If you send a package brief: your name, email, brand notes and the brief itself. If you use the site: coarse event counts such as “list saved” and “PNG exported”. Server logs may contain the request path, time and IP address for security and debugging."],
     ["What is not stored", "No password (there is none), no social profile, no card number and no raw IP address next to a vote. The card fields are hosted by the payment provider and are never posted to this site. The vote identifier is an HMAC of the network address under a server secret; it cannot be reversed without the secret."],
-    ["Advertising and analytics", "Public pages load Google AdSense, Google Analytics 4 and a Plausible tracker hosted at plausible.liangchenmei.com. These services receive page and device information; Google services may use cookies. Product events measure actions such as opening the editor, ranking a first item, saving and exporting. We do not include email addresses, board titles, uploaded files or help-search text in those event properties. Private account, login, admin and shared-board pages do not load these trackers. Pricing and receipt pages load analytics but no advertising. Help search matches a fixed answer list in your browser and does not send your question to an AI service."],
-    ["Cookies", "One session cookie is set after a successful sign-in, and one unlock cookie is set after a completed purchase. Both are HttpOnly, SameSite=Lax and Secure. Google's advertising and analytics cookies are set by Google on public pages only; they are not needed to build, save or export a board."],
+    ["Analytics", "Public pages load a Plausible tracker hosted at plausible.liangchenmei.com. Product events measure actions such as opening the editor, ranking a first item, saving and exporting. We do not include email addresses, board titles, uploaded files or help-search text in those event properties. Private account, login, admin and shared-board pages do not load this tracker. Help search matches a fixed answer list in your browser and does not send your question to an AI service."],
+    ["Cookies", "One session cookie is set after a successful sign-in, and one unlock cookie is set after a completed purchase. Both are HttpOnly, SameSite=Lax and Secure."],
     ["Why it is stored", "The email identifies an account and its saved lists. The hashed network identifier prevents one visitor from stuffing a vote. Event counts show which parts of the site are used. Logs are used to detect abuse and fix errors."],
     ["How long it is kept", "Sign-in codes expire after five minutes and are deleted. Sessions expire after 30 days. Rate-limit counters are pruned after seven days. Event rows older than 90 days are removed on the daily maintenance run. A deleted account loses its email and sessions immediately; saved lists become unowned."],
-    ["Third parties", "Cloudflare hosts the Worker, D1 database and email delivery. Google serves the advertising and the analytics described above, and Google Trends is queried for public trend data; no account data is sent with that query. The optional export upgrade is charged by the site's payment provider, which receives the amount, the currency and the email typed at checkout, and returns an order reference; the card details stay with the provider. The site does not sell data and does not work with a data broker."],
-    ["Your choices", "You can use the maker, vote and export a PNG without an account. You can delete an account from the account page. You can block Google's advertising and analytics cookies with a browser setting or extension without losing any feature of the site, and Google's ad settings let you turn off personalised advertising. You can email the support address to ask what is stored or to request deletion if you cannot sign in."],
+    ["Third parties", "Cloudflare hosts the Worker, D1 database and email delivery. Google Trends is queried for public trend data; no account data is sent with that query. The optional export upgrade is charged by the site's payment provider, which receives the amount, the currency and the email typed at checkout, and returns an order reference; the card details stay with the provider. The site does not sell data and does not work with a data broker."],
+    ["Your choices", "You can use the maker, vote and export a PNG without an account. You can delete an account from the account page. You can email the support address to ask what is stored or to request deletion if you cannot sign in."],
     ["Children", "The site is not directed at children under 13 and does not knowingly collect their personal data. If you believe a child created an account, email the support address."],
     ["Changes", "If this policy changes in a way that affects what is stored, the change will be dated on this page. A material change will also be noted on the about page."],
   ];
@@ -142,7 +141,7 @@ export function renderPrivacy({ site }) {
     path: "/privacy",
     eyebrow: "Legal",
     title: "Privacy Policy",
-    lede: "Short version: an email if you sign in, a hashed network identifier for votes, Google advertising and analytics on public pages, and a delete button that works.",
+    lede: "Short version: an email if you sign in, a hashed network identifier for votes, and a delete button that works.",
     sections,
     updated: "2026-10-26",
   });

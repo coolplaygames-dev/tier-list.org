@@ -27,10 +27,8 @@
     const props = Object.fromEntries(Object.entries(properties).filter(([key, value]) =>
       propertyNames.has(key) && ["string", "number", "boolean"].includes(typeof value)
     ).map(([key, value]) => [key, typeof value === "string" ? value.slice(0, 80) : value]));
-    if (typeof window.gtag === "function") window.gtag("event", name, props);
-    // The self-hosted tracker treats all custom events as interactions and
-    // lacks the newer interactive:false option. Keep view impressions in
-    // GA4/D1 without letting them artificially reduce Plausible bounce rate.
+    // Keep passive view impressions out of Plausible so they don't artificially
+    // reduce its bounce rate; the self-hosted tracker still records them.
     const passive = name === "maker_open" || name === "pricing_view" || name === "view_board" || name === "pro_nudge_shown" || name === "agreement_view";
     if (!passive && typeof window.plausible === "function") window.plausible(name, { props });
     if (typeof window.pvuv === "function") { try { window.pvuv("event", name, props); } catch {} }
@@ -46,10 +44,10 @@
   window.TierAnalytics = Object.freeze({ track, context: () => ({ ...context }) });
   if (/^\/(?:tier-list\/[^/]+|tier-list-maker)?$/.test(location.pathname)) track("view_board");
   if (location.pathname === "/pricing") track("pricing_view");
-  // The sign-in endpoint owns D1 auth counts. Send only the event name to GA/Plausible.
+  // The sign-in endpoint owns D1 auth counts. Send only the event name to Plausible.
   try {
     const event = sessionStorage.getItem("tl:auth-event");
-    if (event && (typeof window.gtag === "function" || typeof window.plausible === "function")) {
+    if (event && typeof window.plausible === "function") {
       sessionStorage.removeItem("tl:auth-event");
       if (event === "sign_up" || event === "login") track(event, {}, { server: false });
     }

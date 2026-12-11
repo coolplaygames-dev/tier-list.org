@@ -14,7 +14,7 @@ writeFileSync(".dev.vars", [
   `SESSION_SECRET=${randomBytes(32).toString("hex")}`,
   `INGEST_TOKEN=${randomBytes(32).toString("hex")}`,
   `SITE_ORIGIN=${base}`, `APP_URL=${base}`,
-  "GA_MEASUREMENT_ID=", "PLAUSIBLE_ORIGIN=", "ADSENSE_CLIENT=",
+  "PLAUSIBLE_ORIGIN=",
   "OTP_DEBUG_LOG=false", "EMAIL_PROVIDER=disabled",
 ].join("\n") + "\n", { flag: "wx", mode: 0o600 });
 

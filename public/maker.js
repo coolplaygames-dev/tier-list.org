@@ -163,8 +163,7 @@
   proLink?.addEventListener("click", () => {
     track("cta_click", { label: "toolbar-pro" });
   });
-  // The first drag is the moment the visitor has something worth keeping. GA4
-  // shows 103 activations turning into 6 exports or shares in a week, so the
+  // The first drag is the moment the visitor has something worth keeping, so the
   // next step is offered right there instead of waiting for them to find the
   // toolbar. It is a status bar, not a modal: it never blocks the board.
   const nextKey = "tier-list-next-step";

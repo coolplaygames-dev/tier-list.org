@@ -66,9 +66,6 @@
     "EMAIL_PROVIDER": "cloudflare",
     "AUTO_APPROVE": "true",
     "GROWTH_INGEST_PAUSED": "true",
-    "GA_MEASUREMENT_ID": "G-XDXHRNSGK6",
-    "PLAUSIBLE_ORIGIN": "https://plausible.liangchenmei.com",
-    "ADSENSE_CLIENT": "ca-pub-6518671486815701",
-    "ADSENSE_EXTRA_CLIENTS": "ca-pub-8750242910986967"
+    "PLAUSIBLE_ORIGIN": "https://plausible.liangchenmei.com"
   }
 }
