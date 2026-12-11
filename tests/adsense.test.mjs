@@ -8,7 +8,10 @@ import { renderDocument } from "../src/ui/layout.js";
 import { renderEmbed } from "../src/pages/embed.js";
 
 const CLIENT = "ca-pub-6518671486815701";
-const LINE = "google.com, pub-6518671486815701, DIRECT, f08c47fec0942fa0\n";
+const LINE = `
+google.com, pub-6518671486815701, DIRECT, f08c47fec0942fa0
+google.com, pub-8750242910986967, DIRECT, f08c47fec0942fa0
+`;
 
 function siteWith(client) {
   return createSiteConfig({
