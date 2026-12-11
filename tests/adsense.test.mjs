@@ -31,7 +31,7 @@ function page(path, client = CLIENT, status = 200) {
 test("a public page carries the AdSense account meta and strict PVUV AdGuard without static adsbygoogle.js", () => {
   for (const path of ["/", "/tier-lists", "/tier-list-maker", "/blog", "/about", "/privacy", "/contact", "/trending"]) {
     const html = page(path);
-    assert.match(html, new RegExp(``), path);
+    assert.match(html, new RegExp(`name="adsense-slot-removed" content="${CLIENT}"`), path);
     assert.equal(html.includes("adsbygoogle.js"), false, `${path} must not emit static adsbygoogle.js`);
     assert.equal((html.match(/https:\/\/pvuv\.liangchenmei\.com\/f\.js/g) || []).length, 1, `${path} must emit PVUV once`);
     assert.match(

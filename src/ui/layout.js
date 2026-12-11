@@ -211,7 +211,7 @@ function renderMarketingTags({ site, nonce, path, status = 200 }) {
   const isError = Number(status) >= 400;
   const allowAds = Boolean(site.adsenseClient) && !moneyPath && !isError;
   const adsenseMeta = allowAds
-    ? ``
+    ? `<meta name="adsense-slot-removed" content="${escapeHtml(site.adsenseClient)}">`
     : "";
   const adGuardAttrs = allowAds
     ? ` data-adguard="strict" data-adclient="${escapeHtml(site.adsenseClient)}"`
