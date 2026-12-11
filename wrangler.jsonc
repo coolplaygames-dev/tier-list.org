@@ -3,7 +3,7 @@
   "name": "tier-list-org",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
-  "account_id": "e9678a567f24c2f41ae40df77744e97e",
+  "account_id": "df4751835821d9f319f76cb9fc7beb33",
   "observability": { "enabled": true },
   "keep_names": false,
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
@@ -18,7 +18,7 @@
     {
       "binding": "DB",
       "database_name": "tier-list-org-d1",
-      "database_id": "ea646e39-6bde-43ff-83f9-c744488d9c08",
+      "database_id": "0cfc7b87-da46-4772-977c-4f364db05147",
       "migrations_dir": "migrations"
     }
   ],
