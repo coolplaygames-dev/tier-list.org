@@ -6,11 +6,12 @@ import { readFileSync } from "node:fs";
 import { adsTxt } from "../src/seo/files.js";
 import { createSiteConfig } from "../src/config/site.js";
 
-function productionAdsenseClient() {
+function productionAdsenseConfig() {
   const source = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  const match = source.match(/"ADSENSE_CLIENT"\s*:\s*"(ca-pub-\d{16})"/);
-  if (!match) throw new Error("wrangler.jsonc is missing a valid ADSENSE_CLIENT");
-  return match[1];
+  const client = source.match(/"ADSENSE_CLIENT"\s*:\s*"(ca-pub-\d{16})"/)?.[1];
+  if (!client) throw new Error("wrangler.jsonc is missing a valid ADSENSE_CLIENT");
+  const extra = source.match(/"ADSENSE_EXTRA_CLIENTS"\s*:\s*"([^"]*)"/)?.[1] || "";
+  return { client, extra };
 }
 
 const BASE = (process.env.BASE_URL || "https://tier-list.org").replace(/\/$/, "");
@@ -87,9 +88,11 @@ check("robots sitemap", robots.body.includes("Sitemap:"), "missing sitemap decla
 check("robots admin", robots.body.includes("Disallow: /admin"), "admin is crawlable");
 check("robots allows ads.txt", !/Disallow:\s*\/ads\.txt/.test(robots.body), "ads.txt is blocked");
 
+const { client, extra } = productionAdsenseConfig();
 const adsSite = createSiteConfig({
   SITE_ORIGIN: "https://tier-list.org",
-  ADSENSE_CLIENT: productionAdsenseClient(),
+  ADSENSE_CLIENT: client,
+  ADSENSE_EXTRA_CLIENTS: extra,
 });
 const expectedAds = adsTxt(adsSite);
 const ads = await get("/ads.txt");

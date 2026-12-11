@@ -208,9 +208,11 @@ ${pages
 const GOOGLE_ADS_CERTIFICATION = "f08c47fec0942fa0";
 
 export function adsTxt(site) {
-  const publisher = adsensePublisher(site?.adsenseClient);
-  if (!publisher) return "";
-  return `google.com, ${publisher}, DIRECT, ${GOOGLE_ADS_CERTIFICATION}\n`;
+  const publishers = [site?.adsenseClient, ...(site?.adsenseExtraClients || [])]
+    .map(adsensePublisher)
+    .filter(Boolean);
+  if (!publishers.length) return "";
+  return publishers.map((publisher) => `google.com, ${publisher}, DIRECT, ${GOOGLE_ADS_CERTIFICATION}\n`).join("");
 }
 
 function xmlEscape(value) {

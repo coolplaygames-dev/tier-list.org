@@ -25,6 +25,7 @@ export function createSiteConfig(env = {}) {
     gaMeasurementId: clean(env.GA_MEASUREMENT_ID),
     plausibleOrigin: env.PLAUSIBLE_ORIGIN ? normaliseOrigin(env.PLAUSIBLE_ORIGIN) : "",
     adsenseClient: normaliseAdsenseClient(env.ADSENSE_CLIENT),
+    adsenseExtraClients: normaliseAdsenseClients(env.ADSENSE_EXTRA_CLIENTS),
     autoPublish: String(env.AUTO_APPROVE || env.AUTO_PUBLISH || "false") === "true",
   });
 }
@@ -57,6 +58,15 @@ export function normaliseAdsenseClient(value) {
   if (!client) return "";
   if (!ADSENSE_CLIENT.test(client)) throw new Error("invalid ADSENSE_CLIENT");
   return client;
+}
+
+// Extra publishers authorised in ads.txt alongside the primary client. The ad
+// tag still loads only `adsenseClient`; these just add more ads.txt lines.
+export function normaliseAdsenseClients(value) {
+  return String(value || "")
+    .split(/[,\s]+/)
+    .filter(Boolean)
+    .map(normaliseAdsenseClient);
 }
 
 // ads.txt wants the publisher id with the product prefix removed.

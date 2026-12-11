@@ -8,15 +8,14 @@ import { renderDocument } from "../src/ui/layout.js";
 import { renderEmbed } from "../src/pages/embed.js";
 
 const CLIENT = "ca-pub-6518671486815701";
-const LINE = `
-google.com, pub-6518671486815701, DIRECT, f08c47fec0942fa0
-google.com, pub-8750242910986967, DIRECT, f08c47fec0942fa0
-`;
+const EXTRA_CLIENTS = "ca-pub-8750242910986967";
+const LINE = "google.com, pub-6518671486815701, DIRECT, f08c47fec0942fa0\ngoogle.com, pub-8750242910986967, DIRECT, f08c47fec0942fa0\n";
 
-function siteWith(client) {
+function siteWith(client, extraClients = "") {
   return createSiteConfig({
     SITE_ORIGIN: "https://tier-list.org",
     ADSENSE_CLIENT: client,
+    ADSENSE_EXTRA_CLIENTS: extraClients,
   });
 }
 
@@ -57,7 +56,7 @@ test("the loader follows the configured publisher instead of a second hardcoded 
 
 test("ads.txt authorises the same publisher the pages call, with the ca- prefix removed", () => {
   assert.equal(adsensePublisher(CLIENT), "pub-6518671486815701");
-  assert.equal(adsTxt(siteWith(CLIENT)), LINE);
+  assert.equal(adsTxt(siteWith(CLIENT, EXTRA_CLIENTS)), LINE);
 });
 
 test("a missing publisher serves no ad tag and an empty ads.txt", () => {
@@ -108,10 +107,12 @@ test("ads stay off the pages that take money, private pages, 404 pages, and the 
   assert.equal(embed.includes("data-adguard"), false);
 });
 
-test("production config names the publisher the pages and ads.txt must serve", () => {
+test("production config names the publishers the pages and ads.txt must serve", () => {
   const source = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  const match = source.match(/"ADSENSE_CLIENT"\s*:\s*"(ca-pub-\d{16})"/);
-  assert.ok(match, "wrangler.jsonc is missing ADSENSE_CLIENT");
-  assert.equal(match[1], CLIENT);
-  assert.equal(adsTxt(siteWith(match[1])), LINE);
+  const client = source.match(/"ADSENSE_CLIENT"\s*:\s*"(ca-pub-\d{16})"/)?.[1];
+  assert.ok(client, "wrangler.jsonc is missing ADSENSE_CLIENT");
+  assert.equal(client, CLIENT);
+  const extra = source.match(/"ADSENSE_EXTRA_CLIENTS"\s*:\s*"([^"]*)"/)?.[1] || "";
+  assert.equal(extra, EXTRA_CLIENTS);
+  assert.equal(adsTxt(siteWith(client, extra)), LINE);
 });
