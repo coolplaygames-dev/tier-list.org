@@ -26,7 +26,7 @@ const receipts = new URL("artifacts/releases/", new URL("../", import.meta.url))
 mkdirSync(receipts, { recursive: true });
 const receiptPath = new URL(`${sha}.json`, receipts);
 writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n");
-const uploaded = spawnSync("wrangler", ["versions", "upload", "--tag", sha, "--name", "tier-list-org"], { cwd: root, encoding: "utf8", env: process.env });
+const uploaded = spawnSync("wrangler", ["versions", "upload", "--tag", sha, "--name", "tier-list-org"], { cwd: root, encoding: "utf8", env: process.env, shell: process.platform === "win32" });
 process.stdout.write(uploaded.stdout || "");
 process.stderr.write(uploaded.stderr || "");
 if (uploaded.status !== 0) process.exit(uploaded.status || 1);
@@ -79,7 +79,7 @@ async function waitForEdge(base, expected, timeoutMs) {
 }
 
 function run(command, args) {
-  const result = spawnSync(command, args, { cwd: root, stdio: "inherit", env: process.env });
+  const result = spawnSync(command, args, { cwd: root, stdio: "inherit", env: process.env, shell: process.platform === "win32" });
   if (result.status !== 0) {
     console.error(`failed: ${command} ${args.join(" ")}`);
     process.exit(result.status || 1);
