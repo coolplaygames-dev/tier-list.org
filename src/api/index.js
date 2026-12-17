@@ -8,11 +8,7 @@ import {
   verifyHandler,
 } from "./auth.js";
 import { createAlignmentHandler } from "./alignments.js";
-import { checkoutHandler } from "./checkout.js";
-import { checkoutStatusHandler } from "./checkout-status.js";
-import { entitlementHandler } from "./entitlement.js";
 import { quoteHandler } from "./quote.js";
-import { yitoCallbackHandler } from "./yito-callback.js";
 import { createHandler, deleteHandler, getHandler, updateHandler } from "./lists.js";
 import { voteHandler, voteSummaryHandler } from "./votes.js";
 import { eventHandler } from "./events.js";
@@ -52,10 +48,6 @@ export async function routeApi({ request, env, site, url }) {
     if (path === "/votes" && method === "POST") return await voteHandler({ request, env, site });
     if (path === "/votes" && method === "GET") return await voteSummaryHandler({ env, url });
     if (path === "/events" && method === "POST") return await eventHandler({ request, env, site });
-    if (path === "/checkout" && method === "POST") return await checkoutHandler({ request, env, site });
-    if (path === "/checkout/status" && method === "GET") return await checkoutStatusHandler({ request, env, url, site });
-    if (path === "/webhooks/yito" && method === "POST") return await yitoCallbackHandler({ request, env, site });
-    if (path === "/entitlement" && method === "GET") return await entitlementHandler({ request, env });
     if (path === "/quote" && method === "POST") return await quoteHandler({ request, env, site });
     if (path === "/feedback" && method === "POST") return await feedbackHandler({ request, env, site });
     if (path === "/uploads" && method === "POST") return await uploadHandler({ request, env, site });
